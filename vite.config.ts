@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { defineConfig } from 'vite-plus';
 
 const rust = (command: string) => ({ command, cache: false });
@@ -13,7 +14,10 @@ export default defineConfig({
     ],
   },
   lint: {
-    plugins: ['typescript', 'unicorn', 'oxc'],
+    plugins: ['typescript', 'unicorn', 'oxc', 'react', 'jsx-a11y'],
+    rules: {
+      'react/react-in-jsx-scope': 'off',
+    },
     categories: {
       correctness: 'error',
       suspicious: 'error',
@@ -24,10 +28,30 @@ export default defineConfig({
       typeCheck: true,
     },
     ignorePatterns: ['packages/protocol/src/generated/**', 'spikes/**'],
+    jsPlugins: ['./packages/ui/node_modules/eslint-plugin-better-tailwindcss'],
+    settings: {
+      'better-tailwindcss': {
+        cwd: path.join(import.meta.dirname, 'packages/ui'),
+        entryPoint: 'src/styles/globals.css',
+      },
+    },
     overrides: [
       {
         files: ['apps/**', 'packages/ui/**'],
-        plugins: ['react', 'jsx-a11y'],
+        rules: {
+          'better-tailwindcss/no-unknown-classes': 'error',
+          'better-tailwindcss/no-restricted-classes': [
+            'error',
+            {
+              restrict: [
+                {
+                  pattern: '\\[',
+                  message: 'Arbitrary values are not allowed; add a token to theme.css.',
+                },
+              ],
+            },
+          ],
+        },
       },
       {
         files: ['apps/**'],
@@ -48,6 +72,29 @@ export default defineConfig({
             },
           ],
           'react/forbid-dom-props': ['error', { forbid: ['style'] }],
+          'react/forbid-elements': [
+            'error',
+            {
+              forbid: [
+                'div',
+                'span',
+                'button',
+                'input',
+                'select',
+                'ul',
+                'li',
+                'h1',
+                'h2',
+                'h3',
+                'h4',
+                'h5',
+                'h6',
+              ].map((element) => ({
+                element,
+                message: `Use the @agt/ui equivalent instead of <${element}>.`,
+              })),
+            },
+          ],
         },
       },
     ],
