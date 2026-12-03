@@ -1,0 +1,25 @@
+---
+source: crates/agt-provider-claude/src/translate.rs
+expression: "events(\"05-resume\")"
+---
+[
+  {
+    "type": "session_started",
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "type": "message",
+    "text": "We created `hello.txt`, which contains \"hi,\" at the path `<WORK>/r02/hello.txt`."
+  },
+  {
+    "type": "usage",
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cost_micro_usd": 3386
+  },
+  {
+    "type": "turn_finished",
+    "outcome": "completed",
+    "summary": "We created `hello.txt`, which contains \"hi,\" at the path `<WORK>/r02/hello.txt`."
+  }
+]

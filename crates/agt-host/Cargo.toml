@@ -9,10 +9,7 @@ repository.workspace = true
 [dependencies]
 agt-core.workspace = true
 agt-domain.workspace = true
-tokio = { workspace = true, features = ["io-util", "process", "rt"] }
-
-[dev-dependencies]
-tokio = { workspace = true, features = ["macros"] }
+tokio = { workspace = true, features = ["io-util", "macros", "process", "rt", "sync"] }
 
 [lints]
 workspace = true

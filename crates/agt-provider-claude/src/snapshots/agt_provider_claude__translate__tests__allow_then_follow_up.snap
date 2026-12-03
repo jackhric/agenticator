@@ -1,0 +1,72 @@
+---
+source: crates/agt-provider-claude/src/translate.rs
+expression: "events(\"02-allow-then-followup\")"
+---
+[
+  {
+    "type": "session_started",
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "type": "tool_use",
+    "id": "toolu_018D6CVAwNUHGJFKAvR44VLi",
+    "name": "Write",
+    "input_json": "{\"content\":\"hi\\n\",\"file_path\":\"<WORK>/r02/hello.txt\"}"
+  },
+  {
+    "type": "permission_requested",
+    "request": "cabb03c5-d854-4ca5-b8f6-9409afa4f7ad",
+    "tool": "Write",
+    "description": "hello.txt",
+    "input_json": "{\"content\":\"hi\\n\",\"file_path\":\"<WORK>/r02/hello.txt\"}",
+    "tool_use": "toolu_018D6CVAwNUHGJFKAvR44VLi"
+  },
+  {
+    "type": "tool_result",
+    "tool_use": "toolu_018D6CVAwNUHGJFKAvR44VLi",
+    "output": "File created successfully at: <WORK>/r02/hello.txt (file state is current in your context — no need to Read it back)",
+    "is_error": false
+  },
+  {
+    "type": "message",
+    "text": "I created `hello.txt` with the content `hi` using the Write tool. It's at `<WORK>/r02/hello.txt`.\n\nThe file contains `hi` followed by a trailing newline. If you want no newline, I can rewrite it without one."
+  },
+  {
+    "type": "usage",
+    "input_tokens": 4,
+    "output_tokens": 281,
+    "cost_micro_usd": 2350
+  },
+  {
+    "type": "turn_finished",
+    "outcome": "completed",
+    "summary": "I created `hello.txt` with the content `hi` using the Write tool. It's at `<WORK>/r02/hello.txt`.\n\nThe file contains `hi` followed by a trailing newline. If you want no newline, I can rewrite it without one."
+  },
+  {
+    "type": "tool_use",
+    "id": "toolu_01MP9JWEGyNQ2vuNDa4L8F23",
+    "name": "Read",
+    "input_json": "{\"file_path\":\"<WORK>/r02/hello.txt\"}"
+  },
+  {
+    "type": "tool_result",
+    "tool_use": "toolu_01MP9JWEGyNQ2vuNDa4L8F23",
+    "output": "1\thi\n2\t",
+    "is_error": false
+  },
+  {
+    "type": "message",
+    "text": "hello.txt contains the single word \"hi\" on its first line, followed by a trailing newline."
+  },
+  {
+    "type": "usage",
+    "input_tokens": 4,
+    "output_tokens": 150,
+    "cost_micro_usd": 2951
+  },
+  {
+    "type": "turn_finished",
+    "outcome": "completed",
+    "summary": "hello.txt contains the single word \"hi\" on its first line, followed by a trailing newline."
+  }
+]

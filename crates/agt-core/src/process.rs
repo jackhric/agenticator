@@ -1,5 +1,6 @@
 use agt_domain::hosts::HostPath;
 use agt_domain::kernel::ErrorKind;
+use tokio::sync::{mpsc, oneshot};
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct CommandSpec {
@@ -7,6 +8,8 @@ pub struct CommandSpec {
     pub args: Vec<String>,
     pub cwd: Option<HostPath>,
     pub env: Vec<(String, String)>,
+    /// Inherited variables whose names start with one of these are not passed on.
+    pub env_remove_prefixes: Vec<String>,
     pub stdin: Option<Vec<u8>>,
 }
 
@@ -75,7 +78,26 @@ impl ProcessError {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Exit {
+    /// `None` when a signal ended the process.
+    pub code: Option<i32>,
+    pub stderr: String,
+}
+
+/// A running process that speaks lines. Dropping `stdin` closes the child's
+/// stdin; dropping `stdout` kills the child.
+#[derive(Debug)]
+pub struct Child {
+    pub stdin: mpsc::Sender<String>,
+    pub stdout: mpsc::Receiver<String>,
+    pub exit: oneshot::Receiver<Exit>,
+}
+
 pub trait ProcessSpawner: Send + Sync {
     /// Runs the command to completion and collects its output.
     fn run(&self, spec: CommandSpec) -> impl Future<Output = Result<Output, ProcessError>> + Send;
+
+    /// Starts a long-lived process. `spec.stdin` is ignored.
+    fn spawn(&self, spec: CommandSpec) -> Result<Child, ProcessError>;
 }

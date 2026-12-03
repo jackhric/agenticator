@@ -1,0 +1,45 @@
+---
+source: crates/agt-provider-claude/src/translate.rs
+expression: "events(\"03-deny\")"
+---
+[
+  {
+    "type": "session_started",
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "type": "tool_use",
+    "id": "toolu_013ZLanr9KjWpPBcqWpUDWq4",
+    "name": "Write",
+    "input_json": "{\"content\":\"hi\\n\",\"file_path\":\"<WORK>/r03/hello.txt\"}"
+  },
+  {
+    "type": "permission_requested",
+    "request": "505dbc03-893c-4950-84c1-02d88e8a1088",
+    "tool": "Write",
+    "description": "hello.txt",
+    "input_json": "{\"content\":\"hi\\n\",\"file_path\":\"<WORK>/r03/hello.txt\"}",
+    "tool_use": "toolu_013ZLanr9KjWpPBcqWpUDWq4"
+  },
+  {
+    "type": "tool_result",
+    "tool_use": "toolu_013ZLanr9KjWpPBcqWpUDWq4",
+    "output": "Denied by host: not permitted in this spike",
+    "is_error": true
+  },
+  {
+    "type": "message",
+    "text": "The file wasn't created. The Write call was denied by the host with \"not permitted in this spike,\" so `hello.txt` does not exist yet.\n\nI didn't retry the Write or try another way to create the file, because the host blocked that operation. If you want the file created another way, such as through Bash, or if the restriction should be lifted, let me know and I'll proceed."
+  },
+  {
+    "type": "usage",
+    "input_tokens": 4,
+    "output_tokens": 492,
+    "cost_micro_usd": 2440
+  },
+  {
+    "type": "turn_finished",
+    "outcome": "completed",
+    "summary": "The file wasn't created. The Write call was denied by the host with \"not permitted in this spike,\" so `hello.txt` does not exist yet.\n\nI didn't retry the Write or try another way to create the file, because the host blocked that operation. If you want the file created another way, such as through Bash, or if the restriction should be lifted, let me know and I'll proceed."
+  }
+]
