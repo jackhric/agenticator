@@ -20,7 +20,7 @@ Changing a primitive means changing it in its home. A new visual pattern starts 
 ## Rust
 
 - Edition 2024, pinned toolchain, workspace lints (`[lints] workspace = true` in every crate).
-- Layering, checked by `cargo xtask arch-check`: `agt-domain` has no `agt-*`, tokio or IO deps; `agt-protocol` and `agt-core` depend on `agt-domain`; adapters depend on `agt-core` and `agt-domain`, never each other; `agt-daemon` wires everything; `agt` is the binary.
+- Layering, checked by `cargo xtask arch-check`: `agt-domain` has no `agt-*`, tokio or IO deps; `agt-protocol` and `agt-core` depend on `agt-domain`; adapters depend on `agt-core` and `agt-domain`, never each other; `agt-daemon` wires everything; `agt` is the binary and uses only the daemon, the client and the protocol and domain types.
 - Errors: thiserror, one enum per bounded context, each with `kind()`. anyhow only in `crates/agt/src/main.rs`.
 - No `unwrap`, `panic!`, `todo!`, `dbg!` outside tests. No `_ =>` arms on our own enums.
 - `clippy.toml` bans direct `Command::new`, `SystemTime::now`, `Uuid::new_v4`, `env::var`; use the `agt-core` ports (`ProcessSpawner`, `Clock`, `IdGen`).

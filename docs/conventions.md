@@ -84,7 +84,7 @@ agt-protocol → agt-domain
 agt-core     → agt-domain
 adapters     → agt-core, agt-domain   (never each other)
 agt-daemon   → anything
-agt          → agt-daemon, agt-client
+agt          → agt-daemon, agt-client, agt-protocol, agt-domain   (types only; never a store or adapter)
 ```
 
 ## UI

@@ -4,6 +4,8 @@
     reason = "test helpers outside #[test] functions"
 )]
 
+mod rpc;
+
 use std::fs;
 use std::path::Path;
 use std::time::Duration;
