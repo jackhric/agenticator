@@ -1,0 +1,16 @@
+node_modules/
+target/
+dist/
+dist-electron/
+release/
+storybook-static/
+playwright-report/
+test-results/
+coverage/
+.dev/
+*.tsbuildinfo
+.claude/worktrees/
+.claude/settings.local.json
+.env
+.env.*
+.DS_Store

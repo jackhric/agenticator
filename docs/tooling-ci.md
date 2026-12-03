@@ -33,14 +33,18 @@ Start on the latest stable release of everything, and the latest LTS for Node.js
 | Rust | 1.100.1 |
 | Node | 26.14.0 LTS |
 | pnpm | 12.26.0 |
-| Vite+ | 1.9.0 |
+| Vite+ | 1.8.0 (latest is 1.9.0; see the note below) |
 | TypeScript | 7.0.2 (editor and language service) |
-| tsrs | 7.1.0-beta.tsrs9 |
-| Vite | 8.4.1 |
-| Vitest | 5.1.2 |
-| Oxlint | 1.96.0 |
+| tsrs | 7.1.0-beta.tsrs8 standalone (latest is tsrs9); Vite+ 1.8.0 bundles tsrs4 for `vp check` |
+| Vite | 8.3.x (bundled by Vite+ 1.8.0) |
+| Vitest | 5.1.1 (bundled by Vite+ 1.8.0) |
+| Oxlint | 1.94.0 (bundled by Vite+ 1.8.0) |
 | Electron | 45.6.1 |
 | electron-builder | 26.18.0 |
+
+**Why not Vite+ 1.9.0 and tsrs9 yet.** Both were published on 2026-12-03, and pnpm 12 refuses packages younger than its default `minimumReleaseAge` (24 hours). The scaffold pins the newest versions that pass that policy instead of adding exclusions. Bump both in the catalog in `pnpm-workspace.yaml` once they have aged.
+
+**Vite+ pins its own tsrs.** Each Vite+ release depends on one exact tsrs version (1.8.0 on tsrs4, 1.9.0 on tsrs7). So `vp check` and the standalone `tsrs --noEmit` can run different tsrs builds. If their diagnostics disagree, trust the standalone one.
 
 ### Type checking with tsrs
 
@@ -57,7 +61,7 @@ Start on the latest stable release of everything, and the latest LTS for Node.js
 ### Enforcing pnpm
 
 - **Block npm installs:** the root `package.json` has `"preinstall": "pnpm dlx only-allow pnpm"`.
-- **Strict engines:** `.npmrc` sets `engine-strict=true`. That filename is pnpm's own config file, not a sign that we use npm.
+- **Strict engines:** `pnpm-workspace.yaml` sets `engineStrict: true`. pnpm 12 reads its settings from that file, so there is no `.npmrc`.
 - **CI:** jobs install with `pnpm install --frozen-lockfile`. They cache the pnpm store (`pnpm store path`), not `node_modules`.
 - **Packaging:** electron-builder runs through `pnpm exec`. The packaging config sets `npmRebuild: false`, because we ship no native Node modules.
 - **Mobile app:** Expo commands run as `pnpm exec expo …`.
