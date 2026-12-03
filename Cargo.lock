@@ -20,6 +20,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "agt-daemon"
+version = "0.0.0"
+dependencies = [
+ "agt-core",
+ "agt-domain",
+ "agt-host",
+ "agt-protocol",
+ "agt-store",
+ "agt-testkit",
+ "agt-vcs-git",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "agt-domain"
 version = "0.0.0"
 dependencies = [

@@ -14,7 +14,9 @@ agt-core = { path = "crates/agt-core" }
 agt-domain = { path = "crates/agt-domain" }
 agt-host = { path = "crates/agt-host" }
 agt-protocol = { path = "crates/agt-protocol" }
+agt-store = { path = "crates/agt-store" }
 agt-testkit = { path = "crates/agt-testkit" }
+agt-vcs-git = { path = "crates/agt-vcs-git" }
 
 anyhow = "1.0.105"
 cargo_metadata = "0.23.1"

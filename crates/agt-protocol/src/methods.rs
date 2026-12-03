@@ -1,4 +1,4 @@
-use agt_domain::agents::{Decision, PermissionRequestId};
+use agt_domain::agents::{AgentEvent, Decision, PermissionRequest, PermissionRequestId};
 use agt_domain::hosts::HostPath;
 use agt_domain::vcs::BranchName;
 use agt_domain::work::{Attempt, AttemptId, Task, TaskId, TaskTitle};
@@ -51,6 +51,8 @@ rpc_methods! {
     "project.list" => ProjectList / project_list (()) -> Vec<Project>;
     "task.create" => TaskCreate / task_create (TaskCreateParams) -> Task;
     "task.start" => TaskStart / task_start (TaskStartParams) -> Attempt;
+    "attempt.get" => AttemptGet / attempt_get (AttemptRef) -> AttemptDetail;
+    "attempt.resume" => AttemptResume / attempt_resume (AttemptRef) -> Attempt;
     "attempt.approve" => AttemptApprove / attempt_approve (AttemptRef) -> Attempt;
     "attempt.reject" => AttemptReject / attempt_reject (AttemptRejectParams) -> Attempt;
     "permission.answer" => PermissionAnswer / permission_answer (PermissionAnswerParams) -> ();
@@ -104,6 +106,15 @@ pub struct TaskStartParams {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
 pub struct AttemptRef {
     pub attempt: AttemptId,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+pub struct AttemptDetail {
+    pub attempt: Attempt,
+    pub transcript: Vec<AgentEvent>,
+    pub pending_permissions: Vec<PermissionRequest>,
+    /// Unified diff against the task's base branch. Empty once the worktree is gone.
+    pub diff: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
