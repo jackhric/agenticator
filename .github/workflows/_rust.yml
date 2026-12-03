@@ -1,0 +1,79 @@
+name: rust
+
+on:
+  workflow_call:
+    inputs:
+      scope:
+        type: string
+        default: workspace
+      base-sha:
+        type: string
+        default: ''
+      cache:
+        type: boolean
+        default: true
+      save-cache:
+        type: boolean
+        default: false
+      deny-checks:
+        type: string
+        default: bans licenses sources
+      proptest-cases:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  CARGO_NET_RETRY: 10
+  RUST_BACKTRACE: 1
+
+jobs:
+  rust-linux:
+    runs-on: ${{ vars.RUNNER_LINUX || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          tools: cargo-nextest,cargo-deny
+          cache: ${{ inputs.cache }}
+          save-cache: ${{ inputs.save-cache }}
+      - name: fmt
+        run: cargo fmt --all --check
+      - name: deny
+        run: cargo deny check ${{ inputs.deny-checks }}
+      - name: arch-check
+        run: cargo xtask arch-check
+      - name: clippy
+        run: cargo clippy --workspace --all-targets --profile ci -- -D warnings
+      - name: nextest
+        env:
+          SCOPE: ${{ inputs.scope }}
+          BASE_SHA: ${{ inputs.base-sha }}
+          CASES: ${{ inputs.proptest-cases }}
+        run: |
+          if [ -n "$CASES" ]; then export PROPTEST_CASES="$CASES"; fi
+          if [ "$SCOPE" = affected ] && [ -n "$BASE_SHA" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            flags=$(git diff --name-only "$BASE_SHA" HEAD | cargo xtask affected)
+          else
+            flags=--workspace
+          fi
+          if [ -z "$flags" ]; then
+            echo "no affected crates"
+            exit 0
+          fi
+          cargo nextest run --cargo-profile ci --profile ci $flags
+      - name: doctests
+        run: cargo test --doc --workspace --profile ci
+      - name: protocol drift
+        run: |
+          cargo xtask gen
+          git add --intent-to-add -- packages/protocol/src/generated
+          git diff --exit-code -- packages/protocol/src/generated

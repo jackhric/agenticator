@@ -1,0 +1,66 @@
+name: main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  CARGO_NET_RETRY: 10
+  RUST_BACKTRACE: 1
+
+jobs:
+  rust-linux:
+    uses: ./.github/workflows/_rust.yml
+    with:
+      save-cache: true
+
+  ts:
+    uses: ./.github/workflows/_ts.yml
+
+  rust-windows:
+    runs-on: ${{ vars.RUNNER_WINDOWS || 'windows-2025' }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          tools: cargo-nextest
+          shared-key: windows
+          save-cache: 'true'
+      - name: nextest
+        run: cargo nextest run --workspace --cargo-profile ci --profile ci
+
+  e2e:
+    runs-on: ${{ vars.RUNNER_LINUX || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - id: probe
+        run: |
+          if [ -f apps/desktop/package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.probe.outputs.present == 'true'
+        uses: ./.github/actions/setup-rust
+      - if: steps.probe.outputs.present == 'true'
+        uses: ./.github/actions/setup-ts
+      - if: steps.probe.outputs.present == 'true'
+        run: xvfb-run --auto-servernum pnpm exec vp run --filter @agt/desktop e2e

@@ -1,0 +1,33 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  CARGO_NET_RETRY: 10
+  RUST_BACKTRACE: 1
+
+jobs:
+  rust-linux:
+    uses: ./.github/workflows/_rust.yml
+    with:
+      cache: false
+      deny-checks: ''
+      proptest-cases: '1024'
+
+  ts:
+    uses: ./.github/workflows/_ts.yml
+    with:
+      cache: false
+      bypass-task-cache: true

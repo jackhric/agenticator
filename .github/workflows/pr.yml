@@ -1,0 +1,114 @@
+name: ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  CARGO_NET_RETRY: 10
+  RUST_BACKTRACE: 1
+  WIN_THIN_PACKAGES: -p agt-domain -p agt-protocol -p agt
+
+jobs:
+  changes:
+    runs-on: ${{ vars.RUNNER_LINUX || 'ubuntu-24.04' }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      all: ${{ steps.filter.outputs.all }}
+      rust: ${{ steps.filter.outputs.rust }}
+      ts: ${{ steps.filter.outputs.ts }}
+      protocol: ${{ steps.filter.outputs.protocol }}
+      docs: ${{ steps.filter.outputs.docs }}
+    steps:
+      - uses: dorny/paths-filter@v4.0.3
+        id: filter
+        with:
+          filters: |
+            all: &all
+              - 'Cargo.toml'
+              - 'Cargo.lock'
+              - 'rust-toolchain.toml'
+              - '.cargo/**'
+              - '.config/**'
+              - 'clippy.toml'
+              - 'deny.toml'
+              - 'rustfmt.toml'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - '.node-version'
+              - 'vite.config.ts'
+              - 'tsconfig*.json'
+              - '.github/**'
+            rust:
+              - *all
+              - 'crates/**'
+              - 'xtask/**'
+            protocol:
+              - *all
+              - 'crates/agt-domain/**'
+              - 'crates/agt-protocol/**'
+              - 'xtask/**'
+              - 'packages/protocol/**'
+            ts:
+              - *all
+              - 'apps/**'
+              - 'packages/**'
+            docs:
+              - 'docs/**'
+              - '**/*.md'
+
+  rust-linux:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true' || needs.changes.outputs.protocol == 'true'
+    uses: ./.github/workflows/_rust.yml
+    with:
+      scope: ${{ needs.changes.outputs.all == 'true' && 'workspace' || 'affected' }}
+      base-sha: ${{ github.event.pull_request.base.sha }}
+
+  ts:
+    needs: changes
+    if: needs.changes.outputs.ts == 'true'
+    uses: ./.github/workflows/_ts.yml
+
+  win-thin:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ${{ vars.RUNNER_WINDOWS || 'windows-2025' }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          tools: cargo-nextest
+          shared-key: windows
+      - name: check
+        run: cargo check --all-targets --profile ci $WIN_THIN_PACKAGES
+      - name: nextest
+        run: cargo nextest run --cargo-profile ci --profile ci $WIN_THIN_PACKAGES
+
+  ci-ok:
+    if: always()
+    needs: [changes, rust-linux, ts, win-thin]
+    runs-on: ${{ vars.RUNNER_LINUX || 'ubuntu-24.04' }}
+    timeout-minutes: 5
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+      - run: echo ok
