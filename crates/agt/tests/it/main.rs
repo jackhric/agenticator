@@ -188,6 +188,44 @@ fn the_socket_and_data_directory_are_private_to_the_user() {
 }
 
 #[test]
+fn a_data_directory_too_deep_for_a_socket_path_still_works() {
+    let dir = tempfile::tempdir().unwrap();
+    let script = dir.path().join("script.json");
+    fs::write(&script, r#"{"turns":[]}"#).unwrap();
+    let data_dir = dir.path().join("deep".repeat(30)).join("data");
+    assert!(data_dir.as_os_str().len() > 108);
+    let daemon = start_daemon(&data_dir, &script);
+
+    let info: Value =
+        serde_json::from_slice(&fs::read(data_dir.join("daemon.json")).unwrap()).unwrap();
+    let socket = Path::new(info["socket"].as_str().unwrap()).to_owned();
+    assert!(socket.as_os_str().len() <= 100, "{}", socket.display());
+    assert!(!socket.starts_with(&data_dir));
+    assert_eq!(
+        agt(&data_dir, &["project", "list"]).unwrap(),
+        serde_json::json!([])
+    );
+
+    let terminated = Command::new("kill")
+        .arg(daemon.0.id().to_string())
+        .status()
+        .unwrap();
+    assert!(terminated.success());
+    let deadline = Instant::now() + Duration::from_secs(20);
+    while socket.exists() || data_dir.join("daemon.json").exists() {
+        assert!(
+            Instant::now() < deadline,
+            "the daemon did not clean up on SIGTERM"
+        );
+        sleep(Duration::from_millis(20));
+    }
+    assert!(
+        !socket.parent().unwrap().exists(),
+        "the runtime directory must be removed"
+    );
+}
+
+#[test]
 fn commands_explain_when_no_daemon_is_running() {
     let dir = tempfile::tempdir().unwrap();
     let error = agt(dir.path(), &["project", "list"]).unwrap_err();
