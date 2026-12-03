@@ -1,0 +1,110 @@
+@theme static {
+  --color-*: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+
+  --color-canvas: oklch(0.985 0.002 260);
+  --color-surface: oklch(1 0 0);
+  --color-raised: oklch(0.97 0.003 260);
+  --color-hover: oklch(0.94 0.005 260);
+  --color-foreground: oklch(0.22 0.01 260);
+  --color-muted: oklch(0.52 0.01 260);
+  --color-border: oklch(0.9 0.005 260);
+  --color-accent: oklch(0.55 0.19 262);
+  --color-accent-foreground: oklch(0.99 0 0);
+  --color-danger: oklch(0.57 0.22 27);
+  --color-danger-foreground: oklch(0.99 0 0);
+  --color-success: oklch(0.6 0.15 150);
+  --color-warning: oklch(0.72 0.15 75);
+
+  --spacing-none: 0;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+  --spacing-xl: 1.5rem;
+  --spacing-2xl: 2rem;
+  --spacing-3xl: 3rem;
+  --spacing-control-sm: 1.75rem;
+  --spacing-control-md: 2rem;
+  --spacing-control-lg: 2.5rem;
+  --spacing-icon-sm: 0.875rem;
+  --spacing-icon-md: 1rem;
+  --spacing-icon-lg: 1.25rem;
+  --spacing-pane-sm: 14rem;
+  --spacing-pane-md: 20rem;
+  --spacing-pane-lg: 28rem;
+
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 9999px;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+
+  --shadow-raised: 0 1px 2px oklch(0 0 0 / 0.08), 0 1px 1px oklch(0 0 0 / 0.04);
+  --shadow-overlay: 0 8px 24px oklch(0 0 0 / 0.16);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Names `shadcn add` emits, mapped to our tokens. `accent` and `muted` mean different things here, so adapt those classes after adding a component. */
+@theme static inline {
+  --color-background: var(--color-canvas);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-foreground);
+  --color-primary: var(--color-accent);
+  --color-primary-foreground: var(--color-accent-foreground);
+  --color-secondary: var(--color-raised);
+  --color-secondary-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-muted);
+  --color-destructive: var(--color-danger);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-accent);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: oklch(0.17 0.008 260);
+  --color-surface: oklch(0.21 0.01 260);
+  --color-raised: oklch(0.25 0.012 260);
+  --color-hover: oklch(0.3 0.014 260);
+  --color-foreground: oklch(0.95 0.005 260);
+  --color-muted: oklch(0.7 0.01 260);
+  --color-border: oklch(0.32 0.012 260);
+  --color-accent: oklch(0.68 0.16 262);
+  --color-accent-foreground: oklch(0.14 0.01 260);
+  --color-danger: oklch(0.68 0.19 25);
+  --color-danger-foreground: oklch(0.14 0.01 260);
+  --color-success: oklch(0.72 0.15 150);
+  --color-warning: oklch(0.8 0.14 80);
+}
