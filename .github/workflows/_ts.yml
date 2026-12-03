@@ -1,0 +1,35 @@
+name: ts
+
+on:
+  workflow_call:
+    inputs:
+      cache:
+        type: boolean
+        default: true
+      bypass-task-cache:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  ts:
+    runs-on: ${{ vars.RUNNER_LINUX || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    env:
+      VP_RUN_FLAGS: ${{ inputs.bypass-task-cache && '--no-cache' || '' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ts
+        with:
+          cache: ${{ inputs.cache }}
+          playwright: 'true'
+      - name: check
+        run: pnpm exec vp check
+      - name: typecheck
+        run: pnpm exec vp run $VP_RUN_FLAGS -r typecheck
+      - name: test
+        run: pnpm exec vp run $VP_RUN_FLAGS -r test
