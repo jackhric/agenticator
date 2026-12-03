@@ -1,0 +1,1 @@
+{"repo":"r04","args":["--permission-prompt-tool","stdio","--model","haiku","--session-id","aaaaaaaa-0004-4000-8000-000000000004"],"initialize":false,"permission":"allow","steps":[{"text":"Create hello.txt containing hi, using the Write tool."}]}

@@ -12,6 +12,7 @@
 | – | Best-practices research (Rust, TS/Vite+, shadcn, Electron) | [research/best-practices.md](research/best-practices.md) |
 | – | **Handoff: scaffolding plan for the next session (parallel agents)** | [handoff-scaffold.md](handoff-scaffold.md) |
 | – | Conventions: primitives, sources of truth, and how they're enforced | [conventions.md](conventions.md) |
+| – | Claude Code stream-json protocol: spike write-up and fixtures | [research/claude-stream-json.md](research/claude-stream-json.md) |
 | – | Glossary: the domain vocabulary | [glossary.md](glossary.md) |
 | – | Architecture decision records | [adr/README.md](adr/README.md) |
 | – | Mobile app and remote access from anywhere (iroh, QR pairing, push) | [mobile-remote.md](mobile-remote.md) |
@@ -30,7 +31,6 @@
 
 | Item | Where it is checked |
 |---|---|
-| The `--permission-prompts host` control protocol in Claude CLI 2.1.334 | M0 step 5 spike |
 | Windows: whether agents survive after the OpenSSH session that started the daemon ends | M2 prototype |
 | forgejo-runner Windows host mode, and whether Forgejo v17 has a merge queue | Before CI setup |
 | Vite+ `vp run` cache correctness on Windows | Nightly uncached run |

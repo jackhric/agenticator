@@ -142,14 +142,15 @@ This is `agt-provider-claude`. The launch command is:
 claude -p --input-format stream-json --output-format stream-json --verbose \
        --session-id <uuid> \
        --mcp-config <generated.json> --strict-mcp-config \
-       --permission-prompts host \
+       --permission-prompts host --permission-prompt-tool stdio \
        --append-system-prompt-file <file> --model <m>
 ```
 
 - **Typed events instead of screen-scraping.** Each stream-json line is parsed with serde into typed events.
 - **Permission requests go through the daemon.** With `--permission-prompts host`, Claude sends each permission prompt to whoever is driving it. The daemon plays that role over the stream-json control channel. So a permission request becomes a typed `PermissionRequest` event, shown as a UI card or answered by policy. There is no terminal dialog that could get stuck, and nothing can be accidentally typed into it.
-  - In CLI 2.1.334 the older `--permission-prompt-tool` is no longer listed as a flag of its own; it appears only inside the `--permission-prompts` help text.
-  - The control-message format is the one the Agent SDK uses. **Spike it in M0 step 5**, and capture its fixtures for the contract tests.
+  - **Both flags are needed.** The spike on CLI 2.1.334 showed that `--permission-prompts host` alone auto-denies every prompt and sends no control request. Adding `--permission-prompt-tool stdio` makes Claude send `control_request` / `can_use_tool` messages on stdout, which the daemon answers with a `control_response` on stdin. `--help` no longer lists `--permission-prompt-tool` as its own flag, so treat it as unstable and cover it with the nightly contract test.
+  - Claude never times out an unanswered request, so the daemon enforces its own timeout.
+  - The message format and recorded fixtures are in [research/claude-stream-json.md](research/claude-stream-json.md).
 - **Follow-up messages and nudges** are new stream-json user messages written to stdin. This is a protocol write, not pasting into a terminal.
 - **"Open in terminal" (later milestone).** Stop the headless run, run `claude --resume <id>` in a PTY owned by the daemon and shown with xterm.js, then switch back to headless. Only one of the two runs at any time.
 - **CLI version check.** At `probe()`, the adapter checks the installed `claude` version against a supported range. A contract test runs against the real CLI nightly.
