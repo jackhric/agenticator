@@ -64,6 +64,7 @@ agt attempt approve <attempt id>              # merge commit into the base branc
 - The daemon keeps its database, socket and worktrees in `--data-dir` (default `$XDG_DATA_HOME/agt` or `~/.local/share/agt`; `AGT_DATA_DIR` overrides it).
 - A project's validation command is the `validate` key of `.agt.json` at the repository root.
 - `agt permission <request id> --allow` or `--deny "<message>"` answers a request the policy did not settle.
+- Agents run on your default Claude model. There is no per-task or per-project model setting yet.
 
 ## Exit criteria
 
