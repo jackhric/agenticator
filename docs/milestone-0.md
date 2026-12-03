@@ -41,13 +41,29 @@ Each step ends with something you can run. A ✅ marks a step that is merged.
    - The `--permission-prompts host` control channel works, with the daemon answering permission prompts. This is the riskiest unknown, so do it first.
    - The contract suite passes against the fake.
    - *Done when:* one manual run with the real `claude` passes.
-6. **`agt-daemon` and the `agt` binary.** Use cases: `project.open`, `task.create`, `task.start`, `attempt.approve`, `attempt.reject`, `permission.answer`, `board.subscribe`. The validation runner. *Done when:* `agt task create … && agt task start …` drives a fake attempt all the way to Ready from the CLI.
+6. ✅ **`agt-daemon` and the `agt` binary.** Use cases: `project.open`, `task.create`, `task.start`, `attempt.approve`, `attempt.reject`, `permission.answer`, `board.subscribe`. The validation runner. *Done when:* `agt task create … && agt task start …` drives a fake attempt all the way to Ready from the CLI.
 7. **Electron shell.**
    - Main spawns or discovers the daemon and routes frames over a MessagePort.
    - Preload exposes the `api`.
    - The renderer uses shadcn and has: the File menu, project tabs, the board, the transcript, the diff (CodeMirror merge view), and permission cards.
    - *Done when:* a Playwright `_electron` smoke test passes with the fake provider.
 8. **The real run.** Open this repository in Agenticator itself, create the task "add a CONTRIBUTING.md", watch Claude build it, validation run, the card reach In Review, and approve it into Ready.
+
+## Trying it from the CLI
+
+```sh
+agt daemon &                                  # or: agt daemon --provider fake:script.json
+agt project open .                            # prints the project, with its id
+agt task create --project <id> --title "Add CONTRIBUTING.md" --prompt "Write a short one."
+agt task start <task id>                      # prints the attempt
+agt task wait <project id> <task id> --column in_review
+agt attempt show <attempt id>                 # transcript, pending permission requests, diff
+agt attempt approve <attempt id>              # merge commit into the base branch
+```
+
+- The daemon keeps its database, socket and worktrees in `--data-dir` (default `$XDG_DATA_HOME/agt` or `~/.local/share/agt`; `AGT_DATA_DIR` overrides it).
+- A project's validation command is the `validate` key of `.agt.json` at the repository root.
+- `agt permission <request id> --allow` or `--deny "<message>"` answers a request the policy did not settle.
 
 ## Exit criteria
 

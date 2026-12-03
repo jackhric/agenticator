@@ -63,6 +63,27 @@ pub struct RpcErrorData {
     pub kind: ErrorKind,
 }
 
+/// Anything that can arrive in a frame.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Message {
+    Request(Request),
+    Response(Response),
+    Notification(Notification),
+}
+
+impl Message {
+    pub fn parse(frame: &[u8]) -> Result<Self, ProtocolError> {
+        let value: Value = serde_json::from_slice(frame).map_err(malformed("frame"))?;
+        let has = |key: &str| value.get(key).is_some();
+        let parsed = match (has("method"), has("id")) {
+            (true, true) => serde_json::from_value(value).map(Self::Request),
+            (true, false) => serde_json::from_value(value).map(Self::Notification),
+            (false, _) => serde_json::from_value(value).map(Self::Response),
+        };
+        parsed.map_err(malformed("message"))
+    }
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum ProtocolError {
     #[error("malformed {what}: {source}")]
@@ -302,6 +323,49 @@ mod tests {
         let wire = serde_json::to_string(&response).unwrap();
         let back: Response = serde_json::from_str(&wire).unwrap();
         assert_eq!(back.result::<AttemptApprove>().unwrap(), Err(error));
+    }
+
+    #[test]
+    fn frames_parse_into_the_right_kind_of_message() {
+        let request = Request::new::<ProjectList>(RequestId(1), &()).unwrap();
+        let response = Response::success::<PermissionAnswer>(RequestId(1), &()).unwrap();
+        let failure = Response::failure(RequestId(2), RpcError::new(ErrorKind::NotFound, "nope"));
+        let notification = Notification {
+            jsonrpc: JsonRpcVersion::V2,
+            method: "event".to_owned(),
+            params: Value::Null,
+        };
+        let bytes = |value: &dyn erased::Json| value.to_bytes();
+        assert_eq!(
+            Message::parse(&bytes(&request)).unwrap(),
+            Message::Request(request)
+        );
+        assert_eq!(
+            Message::parse(&bytes(&response)).unwrap(),
+            Message::Response(response)
+        );
+        assert_eq!(
+            Message::parse(&bytes(&failure)).unwrap(),
+            Message::Response(failure)
+        );
+        assert_eq!(
+            Message::parse(&bytes(&notification)).unwrap(),
+            Message::Notification(notification)
+        );
+        assert!(Message::parse(b"not json").is_err());
+        assert!(Message::parse(br#"{"jsonrpc":"2.0","id":1}"#).is_err());
+    }
+
+    mod erased {
+        pub(super) trait Json {
+            fn to_bytes(&self) -> Vec<u8>;
+        }
+
+        impl<T: serde::Serialize> Json for T {
+            fn to_bytes(&self) -> Vec<u8> {
+                serde_json::to_vec(self).unwrap()
+            }
+        }
     }
 
     #[test]

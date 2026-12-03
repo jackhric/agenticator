@@ -7,19 +7,22 @@ publish.workspace = true
 repository.workspace = true
 
 [dependencies]
+agt-client.workspace = true
 agt-core.workspace = true
 agt-domain.workspace = true
 agt-host.workspace = true
 agt-protocol.workspace = true
+agt-provider-claude.workspace = true
 agt-store.workspace = true
+agt-testkit.workspace = true
 agt-vcs-git.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
-tokio = { workspace = true, features = ["rt", "sync"] }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync"] }
+uuid.workspace = true
 
 [dev-dependencies]
-agt-testkit.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
 

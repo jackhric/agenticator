@@ -71,7 +71,7 @@ impl Layer {
             Self::Protocol | Self::Core => Some(&[Self::Domain]),
             Self::Client => Some(&[Self::Domain, Self::Protocol]),
             Self::Adapter | Self::Testkit => Some(&[Self::Core, Self::Domain]),
-            Self::Binary => Some(&[Self::Daemon, Self::Client]),
+            Self::Binary => Some(&[Self::Daemon, Self::Client, Self::Protocol, Self::Domain]),
             Self::Daemon | Self::Tooling => None,
         }
     }

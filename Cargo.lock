@@ -6,8 +6,27 @@ version = 4
 name = "agt"
 version = "0.0.0"
 dependencies = [
+ "agt-client",
+ "agt-daemon",
+ "agt-domain",
+ "agt-protocol",
  "anyhow",
  "clap",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
+name = "agt-client"
+version = "0.0.0"
+dependencies = [
+ "agt-protocol",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]
@@ -23,10 +42,12 @@ dependencies = [
 name = "agt-daemon"
 version = "0.0.0"
 dependencies = [
+ "agt-client",
  "agt-core",
  "agt-domain",
  "agt-host",
  "agt-protocol",
+ "agt-provider-claude",
  "agt-store",
  "agt-testkit",
  "agt-vcs-git",
@@ -35,6 +56,7 @@ dependencies = [
  "tempfile",
  "thiserror",
  "tokio",
+ "uuid",
 ]
 
 [[package]]
@@ -848,6 +870,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 
 [[package]]
+name = "socket2"
+version = "0.6.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
+dependencies = [
+ "libc",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "sqlite-wasm-rs"
 version = "0.6.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -938,6 +970,7 @@ dependencies = [
  "mio",
  "pin-project-lite",
  "signal-hook-registry",
+ "socket2",
  "tokio-macros",
  "windows-sys 0.61.2",
 ]
