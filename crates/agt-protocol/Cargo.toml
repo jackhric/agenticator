@@ -1,0 +1,18 @@
+[package]
+name = "agt-protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+agt-domain.workspace = true
+serde.workspace = true
+ts-rs = { workspace = true, features = ["no-serde-warnings"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true
