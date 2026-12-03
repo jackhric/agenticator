@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024"],
+    "types": [],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src/preload", "src/shared"],
+  "exclude": ["src/shared/**/*.test.ts"]
+}
