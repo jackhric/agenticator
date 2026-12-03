@@ -1,0 +1,18 @@
+[package]
+name = "agt-host"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+agt-core.workspace = true
+agt-domain.workspace = true
+tokio = { workspace = true, features = ["io-util", "process", "rt"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros"] }
+
+[lints]
+workspace = true
