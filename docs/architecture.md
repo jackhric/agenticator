@@ -140,11 +140,12 @@ This is `agt-provider-claude`. The launch command is:
 
 ```
 claude -p --input-format stream-json --output-format stream-json --verbose \
-       --session-id <uuid> \
-       --mcp-config <generated.json> --strict-mcp-config \
        --permission-prompts host --permission-prompt-tool stdio \
-       --append-system-prompt-file <file> --model <m>
+       --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
+       --session-id <uuid> --model <m> --append-system-prompt <text>
 ```
+
+A resumed run passes `--resume <uuid>` instead of `--session-id`. The adapter also drops inherited `CLAUDE*`, `ANTHROPIC*` and `MCP_*` variables, so a daemon started from inside a Claude Code session does not leak that session's settings into its agents.
 
 - **Typed events instead of screen-scraping.** Each stream-json line is parsed with serde into typed events.
 - **Permission requests go through the daemon.** With `--permission-prompts host`, Claude sends each permission prompt to whoever is driving it. The daemon plays that role over the stream-json control channel. So a permission request becomes a typed `PermissionRequest` event, shown as a UI card or answered by policy. There is no terminal dialog that could get stuck, and nothing can be accidentally typed into it.

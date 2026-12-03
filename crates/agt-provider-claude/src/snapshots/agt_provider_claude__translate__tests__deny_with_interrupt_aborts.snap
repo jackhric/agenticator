@@ -1,0 +1,41 @@
+---
+source: crates/agt-provider-claude/src/translate.rs
+expression: "events(\"10-deny-interrupt\")"
+---
+[
+  {
+    "type": "session_started",
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "type": "tool_use",
+    "id": "toolu_01RLRdEfJueCaY7753wtwHYR",
+    "name": "Write",
+    "input_json": "{\"content\":\"hi\\n\",\"file_path\":\"<WORK>/r10/hello.txt\"}"
+  },
+  {
+    "type": "permission_requested",
+    "request": "df997e47-467d-4630-8b84-f8253eea57c2",
+    "tool": "Write",
+    "description": "hello.txt",
+    "input_json": "{\"content\":\"hi\\n\",\"file_path\":\"<WORK>/r10/hello.txt\"}",
+    "tool_use": "toolu_01RLRdEfJueCaY7753wtwHYR"
+  },
+  {
+    "type": "tool_result",
+    "tool_use": "toolu_01RLRdEfJueCaY7753wtwHYR",
+    "output": "The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). STOP what you are doing and wait for the user to tell you how to proceed.",
+    "is_error": true
+  },
+  {
+    "type": "usage",
+    "input_tokens": 2,
+    "output_tokens": 142,
+    "cost_micro_usd": 1510
+  },
+  {
+    "type": "turn_finished",
+    "outcome": "aborted",
+    "summary": "error_during_execution"
+  }
+]

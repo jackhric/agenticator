@@ -1,0 +1,45 @@
+---
+source: crates/agt-provider-claude/src/translate.rs
+expression: "events(\"09-bash-permission\")"
+---
+[
+  {
+    "type": "session_started",
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "type": "tool_use",
+    "id": "toolu_01VTe2YgUNtt7MGSZhBhE5pW",
+    "name": "Bash",
+    "input_json": "{\"command\":\"touch made-by-bash.txt\",\"description\":\"Create empty file made-by-bash.txt in working directory\"}"
+  },
+  {
+    "type": "permission_requested",
+    "request": "424789b2-982c-490b-a784-d11b3c697d02",
+    "tool": "Bash",
+    "description": "Create empty file made-by-bash.txt in working directory",
+    "input_json": "{\"command\":\"touch made-by-bash.txt\",\"description\":\"Create empty file made-by-bash.txt in working directory\"}",
+    "tool_use": "toolu_01VTe2YgUNtt7MGSZhBhE5pW"
+  },
+  {
+    "type": "tool_result",
+    "tool_use": "toolu_01VTe2YgUNtt7MGSZhBhE5pW",
+    "output": "(Bash completed with no output)",
+    "is_error": false
+  },
+  {
+    "type": "message",
+    "text": "I ran `touch made-by-bash.txt` and it completed with no output, so the empty file `made-by-bash.txt` should now exist in the working directory (`<WORK>/r09`). I didn't verify it with a listing, so I can check that if you want."
+  },
+  {
+    "type": "usage",
+    "input_tokens": 4,
+    "output_tokens": 237,
+    "cost_micro_usd": 2301
+  },
+  {
+    "type": "turn_finished",
+    "outcome": "completed",
+    "summary": "I ran `touch made-by-bash.txt` and it completed with no output, so the empty file `made-by-bash.txt` should now exist in the working directory (`<WORK>/r09`). I didn't verify it with a listing, so I can check that if you want."
+  }
+]
