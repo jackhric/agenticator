@@ -1,5 +1,7 @@
 # Handoff: scaffold Agenticator (Milestone 0, step 1, plus the Claude spike)
 
+> **Status: done on 2026-12-03.** The scaffold and the spike are merged, `main` is protected, and CI is green. This file is kept as a record. Continue with [milestone-0.md](milestone-0.md) step 2. What turned out differently from this plan is listed in "Outcome" at the end.
+
 Read this first, then [README.md](README.md). Read the linked docs as needed. Do not re-research decisions that are already made.
 
 ## Decisions already made
@@ -65,3 +67,18 @@ Agents A, B, D and E can start at once. C follows B.
 Continue with [milestone-0.md](milestone-0.md) step 2 (`agt-domain` and `agt-protocol` content).
 
 The Orchestrator reference clone in the old session's scratchpad is temporary. If you need it again, re-clone `https://github.com/OrchestratorInc/agent-orchestrator` into a scratch directory. Read it only.
+
+## Outcome
+
+What was built matches the tables above, with these differences:
+
+- **Remote URL.** `origin` uses HTTPS (`https://github.com/jackhric/agenticator.git`). The machine had no SSH key registered with GitHub.
+- **Versions.** Vite+ is 1.8.0 and tsrs is beta.tsrs8, Electron is 45.6.0, and Storybook is 11.0.1. The newer releases were under 24 hours old and pnpm 12 refuses those by default. See "Versions" in [tooling-ci.md](tooling-ci.md).
+- **Claude flags.** `--permission-prompts host` needs `--permission-prompt-tool stdio` as well. See [research/claude-stream-json.md](research/claude-stream-json.md).
+- **Lint questions.** Oxlint has `react/forbid-elements` natively, and `eslint-plugin-better-tailwindcss` loads through `jsPlugins`. Both are on. React lint rules only fire when `react` is in the root `plugins`, not in an override's.
+- **`PathBuf` ban.** The ts-rs derive names `PathBuf`, so each module with exported types in `agt-domain` or `agt-protocol` needs `#[expect(clippy::disallowed_types)]`. Decide in step 2 whether to keep the ban there.
+- **`@agt/ui` and TypeScript.** Storybook cannot read TypeScript 7 yet, so `packages/ui` aliases `typescript` to TypeScript 6 for Storybook only. Type checking still uses tsrs.
+- **CI.** Workflows are `pr.yml`, `main.yml` and `nightly.yml`, with shared `_rust.yml` and `_ts.yml`. Runner labels come from the repository variables `RUNNER_LINUX` and `RUNNER_WINDOWS`. PR runs restore the Rust cache and only `main` runs save it. The `win-thin` crate list is `WIN_THIN_PACKAGES` in `pr.yml`; swap in the platform-sensitive crates as they appear.
+- **Line endings.** `.gitattributes` forces LF, because the generated-bindings drift test failed on Windows with CRLF checkouts.
+
+Not verified: Windows builds of the desktop app, real installers (AppImage, deb, NSIS), the nightly workflow (it has not run yet), and a fresh-clone `pnpm install` with Electron's install script.
