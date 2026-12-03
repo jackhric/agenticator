@@ -1,0 +1,4 @@
+{"t":0,"dir":"meta","line":"cwd=<WORK>/r02 claude -p --input-format stream-json --output-format stream-json --verbose --permission-prompts host --setting-sources  --permission-prompt-tool stdio --model haiku --session-id aaaaaaaa-0001-4000-8000-000000000001"}
+{"t":2,"dir":"stdin","line":"{\"type\":\"control_request\",\"request_id\":\"req_init_1\",\"request\":{\"subtype\":\"initialize\"}}"}
+{"t":105,"dir":"stderr","line":"Error: Session ID aaaaaaaa-0001-4000-8000-000000000001 is already in use."}
+{"t":110,"dir":"meta","line":"exit code=1 signal=null"}
