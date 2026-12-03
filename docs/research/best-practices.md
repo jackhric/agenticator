@@ -41,7 +41,6 @@ str_to_string = "warn"
 get_unwrap = "deny"
 undocumented_unsafe_blocks = "deny"
 cognitive_complexity = "warn"
-redundant_pub_crate = "warn"
 use_self = "warn"
 or_fun_call = "warn"
 significant_drop_tightening = "warn"
@@ -54,6 +53,7 @@ too_many_lines = "allow"
 ```
 
 - Cherry-pick individual lints from the `nursery` and `restriction` groups. Never enable those groups whole.
+- `clippy::redundant_pub_crate` is left off. It asks for `pub` inside private modules, and rustc's `unreachable_pub` asks for `pub(crate)` on the same items.
 - CI runs clippy with `-D warnings`. Local builds keep warnings as warnings.
 - Pin the toolchain so a new lint doesn't break CI unprompted.
 

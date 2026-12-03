@@ -10,6 +10,7 @@ publish = false
 repository = "https://github.com/jackhric/agenticator"
 
 [workspace.dependencies]
+agt-core = { path = "crates/agt-core" }
 agt-domain = { path = "crates/agt-domain" }
 agt-protocol = { path = "crates/agt-protocol" }
 
@@ -19,10 +20,12 @@ clap = { version = "4.6.10", features = ["derive"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 thiserror = "2.0.21"
+tokio = "1.54.1"
 ts-rs = "12.0.1"
 
 insta = { version = "1.49.0", features = ["json"] }
 proptest = "1.12.0"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -56,7 +59,6 @@ str_to_string = "warn"
 get_unwrap = "deny"
 undocumented_unsafe_blocks = "deny"
 cognitive_complexity = "warn"
-redundant_pub_crate = "warn"
 use_self = "warn"
 or_fun_call = "warn"
 significant_drop_tightening = "warn"
