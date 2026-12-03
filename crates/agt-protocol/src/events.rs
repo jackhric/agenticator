@@ -1,4 +1,4 @@
-use agt_domain::agents::PermissionRequestId;
+use agt_domain::agents::{AgentEvent, PermissionRequest};
 use agt_domain::work::AttemptId;
 use agt_domain::workspace::ProjectId;
 use serde::{Deserialize, Serialize};
@@ -15,11 +15,15 @@ pub enum Event {
         project: ProjectId,
         card: Card,
     },
+    /// One step of an attempt's transcript.
+    Agent {
+        attempt: AttemptId,
+        event: AgentEvent,
+    },
+    /// The daemon's policy did not settle this request, so a person must.
     PermissionRequested {
         attempt: AttemptId,
-        request: PermissionRequestId,
-        tool: String,
-        description: String,
+        request: PermissionRequest,
     },
 }
 

@@ -1,4 +1,6 @@
 use std::collections::HashMap;
+use std::fs;
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use agt_core::agent::{
@@ -14,6 +16,11 @@ use serde::{Deserialize, Serialize};
 pub enum Step {
     Emit {
         event: AgentEvent,
+    },
+    /// Writes a file under the session's working directory, as a real agent's tool would.
+    WriteFile {
+        path: String,
+        content: String,
     },
     /// Asks for permission and waits for the answer.
     Permission {
@@ -47,7 +54,8 @@ impl FakeProvider {
         }
     }
 
-    fn run(&self, session: AgentSessionId, resumed: bool) -> AgentRun {
+    fn run(&self, spec: SessionSpec, resumed: bool) -> AgentRun {
+        let SessionSpec { cwd, session, .. } = spec;
         let (run, driver) = AgentRun::channel();
         if !resumed {
             self.progress
@@ -59,6 +67,7 @@ impl FakeProvider {
             script: Arc::clone(&self.script),
             progress: Arc::clone(&self.progress),
             session,
+            cwd: PathBuf::from(cwd.as_str()),
             driver,
             announced: false,
         };
@@ -87,11 +96,11 @@ impl AgentProvider for FakeProvider {
     }
 
     fn start(&self, spec: SessionSpec) -> Result<AgentRun, ProviderError> {
-        Ok(self.run(spec.session, false))
+        Ok(self.run(spec, false))
     }
 
     fn resume(&self, spec: SessionSpec) -> Result<AgentRun, ProviderError> {
-        Ok(self.run(spec.session, true))
+        Ok(self.run(spec, true))
     }
 }
 
@@ -99,6 +108,7 @@ struct Player {
     script: Arc<FakeScript>,
     progress: Arc<Mutex<HashMap<AgentSessionId, usize>>>,
     session: AgentSessionId,
+    cwd: PathBuf,
     driver: AgentDriver,
     announced: bool,
 }
@@ -186,6 +196,14 @@ impl Player {
         for step in steps {
             let flow = match step {
                 Step::Emit { event } => self.emit(event).await,
+                Step::WriteFile { path, content } => {
+                    let target = self.cwd.join(path);
+                    if let Some(parent) = target.parent() {
+                        fs::create_dir_all(parent).expect("creating the scripted file's directory");
+                    }
+                    fs::write(target, content).expect("writing the scripted file");
+                    Flow::Continue
+                }
                 Step::Permission {
                     request,
                     on_allow,
