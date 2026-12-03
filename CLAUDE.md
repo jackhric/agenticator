@@ -6,14 +6,14 @@ A Rust daemon (`agt`) that runs coding agents in git worktrees, with an Electron
 
 Every concept has one canonical primitive in one place. Compose it; never re-create it locally. Full detail: [docs/conventions.md](docs/conventions.md).
 
-| What | Home | Never |
-|---|---|---|
-| Domain words | [docs/glossary.md](docs/glossary.md) | Invent a synonym in a type name or UI label |
-| IDs, newtypes, enums, state machines | `crates/agt-domain` (`kernel::newtype!`) | Bare `String` IDs, a parallel enum |
-| Wire types | `crates/agt-protocol` → generated `packages/protocol/src/generated` | Hand-written TS copies, local string unions mirroring a Rust enum |
-| UI components, layout, typography | `packages/ui` (`@agt/ui`) | Raw `div`/`span`/`button`/`input`/`h1`… or `style={}` in `apps/**` |
-| Design tokens | `packages/ui/src/styles/theme.css` | Default Tailwind palette, arbitrary values (`w-[13px]`), per-component `dark:` |
-| Decisions | `docs/adr/NNNN-title.md` | Adding a crate, port, token category or top-level UI primitive without an ADR |
+| What                                 | Home                                                                | Never                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Domain words                         | [docs/glossary.md](docs/glossary.md)                                | Invent a synonym in a type name or UI label                                    |
+| IDs, newtypes, enums, state machines | `crates/agt-domain` (`kernel::newtype!`)                            | Bare `String` IDs, a parallel enum                                             |
+| Wire types                           | `crates/agt-protocol` → generated `packages/protocol/src/generated` | Hand-written TS copies, local string unions mirroring a Rust enum              |
+| UI components, layout, typography    | `packages/ui` (`@agt/ui`)                                           | Raw `div`/`span`/`button`/`input`/`h1`… or `style={}` in `apps/**`             |
+| Design tokens                        | `packages/ui/src/styles/theme.css`                                  | Default Tailwind palette, arbitrary values (`w-[13px]`), per-component `dark:` |
+| Decisions                            | `docs/adr/NNNN-title.md`                                            | Adding a crate, port, token category or top-level UI primitive without an ADR  |
 
 Changing a primitive means changing it in its home. A new visual pattern starts in `packages/ui` with a story before any app uses it.
 
@@ -41,17 +41,17 @@ Changing a primitive means changing it in its home. A new visual pattern starts 
 
 Run from the repo root.
 
-| Task | Command |
-|---|---|
-| Install | `pnpm install` |
-| Format, lint, type-check TS | `pnpm exec vp check` (`--fix` to apply) |
-| Whole-program type check | `pnpm exec vp run -r typecheck` |
-| TS tests | `pnpm exec vp run -r test` |
-| Rust format | `pnpm exec vp run rust:fmt` |
-| Rust lint | `pnpm exec vp run rust:clippy` |
-| Rust tests | `pnpm exec vp run rust:test`, `pnpm exec vp run rust:doctest` |
-| Dependency and layering rules | `pnpm exec vp run rust:deny`, `pnpm exec vp run rust:arch` |
-| Regenerate protocol types | `pnpm exec vp run gen` (commit the result; CI fails on drift) |
+| Task                          | Command                                                       |
+| ----------------------------- | ------------------------------------------------------------- |
+| Install                       | `pnpm install`                                                |
+| Format, lint, type-check TS   | `pnpm exec vp check` (`--fix` to apply)                       |
+| Whole-program type check      | `pnpm exec vp run -r typecheck`                               |
+| TS tests                      | `pnpm exec vp run -r test`                                    |
+| Rust format                   | `pnpm exec vp run rust:fmt`                                   |
+| Rust lint                     | `pnpm exec vp run rust:clippy`                                |
+| Rust tests                    | `pnpm exec vp run rust:test`, `pnpm exec vp run rust:doctest` |
+| Dependency and layering rules | `pnpm exec vp run rust:deny`, `pnpm exec vp run rust:arch`    |
+| Regenerate protocol types     | `pnpm exec vp run gen` (commit the result; CI fails on drift) |
 
 ## Git
 
