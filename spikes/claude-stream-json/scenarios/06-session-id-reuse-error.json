@@ -1,0 +1,1 @@
+{"repo":"r02","args":["--permission-prompt-tool","stdio","--model","haiku","--session-id","aaaaaaaa-0001-4000-8000-000000000001"],"permission":"allow","steps":[{"text":"hi"}]}

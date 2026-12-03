@@ -1,0 +1,1 @@
+{"repo":"r07","args":["--permission-prompt-tool","stdio","--model","haiku","--session-id","aaaaaaaa-0007-4000-8000-000000000007"],"permission":"allow","interruptOnToolUse":1500,"steps":[{"text":"Run the shell command: sleep 20 && touch done.txt"},{"text":"Say ok."}]}
