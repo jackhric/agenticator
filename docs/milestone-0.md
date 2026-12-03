@@ -34,7 +34,7 @@ Each step ends with something you can run. A ✅ marks a step that is merged.
    - `packages/ui` with the token reset and Storybook;
    - Oxlint app overrides, and the edit-time lint hook. *Done when:* a CI run on the empty skeleton is green in under 2 minutes.
 2. ✅ **`agt-domain` and `agt-protocol`.** IDs, `Task`, `Attempt`, `TaskFacts`, `column()` with a table test, the RPC method and event map, and the ts-rs export into `packages/protocol`. *Done when:* `vp run gen` produces typed TS, and the drift check runs in CI.
-3. **`agt-store`.** Migrations, repositories, `change_log` triggers, and the broadcaster. *Done when:* the T2 test "insert task, then a subscriber gets the event" passes.
+3. ✅ **`agt-store`.** Migrations, repositories, `change_log` triggers, and the broadcaster. *Done when:* the T2 test "insert task, then a subscriber gets the event" passes.
 4. **`agt-vcs-git`.** Worktree add, remove and preserve; diff; commit; merge. *Done when:* the T2 tests against temporary repositories pass.
 5. **`agt-provider-claude` plus `FakeProvider`.**
    - The stream-json parser has insta fixtures.

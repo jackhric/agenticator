@@ -39,6 +39,13 @@ impl Timestamp {
     }
 }
 
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default, Serialize, Deserialize, TS,
+)]
+#[serde(transparent)]
+#[ts(type = "number")]
+pub struct Seq(pub u64);
+
 pub const MAX_ID_LEN: usize = 64;
 
 pub fn validate_id(s: &str) -> Result<(), String> {
