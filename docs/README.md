@@ -12,6 +12,8 @@
 | – | Best-practices research (Rust, TS/Vite+, shadcn, Electron) | [research/best-practices.md](research/best-practices.md) |
 | – | **Handoff: scaffolding plan for the next session (parallel agents)** | [handoff-scaffold.md](handoff-scaffold.md) |
 | – | Conventions: primitives, sources of truth, and how they're enforced | [conventions.md](conventions.md) |
+| – | Glossary: the domain vocabulary | [glossary.md](glossary.md) |
+| – | Architecture decision records | [adr/README.md](adr/README.md) |
 | – | Mobile app and remote access from anywhere (iroh, QR pairing, push) | [mobile-remote.md](mobile-remote.md) |
 | – | Per-agent browsers, Android emulators and iOS simulators | [sandboxes.md](sandboxes.md) |
 
