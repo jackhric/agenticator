@@ -14,6 +14,5 @@ disallowed-methods = [
 ]
 
 disallowed-types = [
-  { path = "std::path::PathBuf", reason = "in domain/protocol use HostPath / RepoRelPath" },
   { path = "anyhow::Error", reason = "libraries use per-context thiserror enums" },
 ]

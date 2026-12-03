@@ -27,6 +27,11 @@ const ADAPTER_NAMES: &[&str] = &[
 ];
 const ADAPTER_PREFIXES: &[&str] = &["agt-forge-", "agt-provider-"];
 
+/// cargo-deny `wrappers` cannot express these: third-party crates also depend on
+/// them, so every new transitive parent would need listing in deny.toml.
+const OS_CRATES: &[&str] = &["windows-sys", "nix"];
+const OS_CRATE_OWNER: &str = "agt-host";
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Layer {
     Domain,
@@ -78,6 +83,7 @@ pub enum Violation {
     ForbiddenInternal { krate: String, dep: String },
     ForbiddenExternal { krate: String, dep: String },
     DependsOnTooling { krate: String },
+    OsCrateOutsideHost { krate: String, dep: String },
 }
 
 impl fmt::Display for Violation {
@@ -96,6 +102,12 @@ impl fmt::Display for Violation {
                 write!(f, "{krate} may not depend on {dep} (IO/runtime crate)")
             }
             Self::DependsOnTooling { krate } => write!(f, "{krate} may not depend on xtask"),
+            Self::OsCrateOutsideHost { krate, dep } => {
+                write!(
+                    f,
+                    "{krate} may not depend on {dep}; only {OS_CRATE_OWNER} may"
+                )
+            }
         }
     }
 }
@@ -115,6 +127,12 @@ pub fn check(graph: &Graph) -> Vec<Violation> {
                     krate: krate.clone(),
                 });
                 continue;
+            }
+            if krate != OS_CRATE_OWNER && OS_CRATES.contains(&dep.as_str()) {
+                violations.push(Violation::OsCrateOutsideHost {
+                    krate: krate.clone(),
+                    dep: dep.clone(),
+                });
             }
             if layer == Layer::Domain && IO_CRATES.contains(&dep.as_str()) {
                 violations.push(Violation::ForbiddenExternal {
@@ -165,6 +183,23 @@ mod tests {
             krate: krate.into(),
             dep: dep.into(),
         }
+    }
+
+    #[test]
+    fn os_crates_belong_to_the_host_adapter_only() {
+        let g = graph(&[
+            ("agt-host", &["agt-core", "windows-sys", "nix"]),
+            ("agt-core", &["agt-domain"]),
+            ("agt-domain", &[]),
+            ("agt-store", &["agt-core", "nix"]),
+        ]);
+        assert_eq!(
+            check(&g),
+            vec![Violation::OsCrateOutsideHost {
+                krate: "agt-store".into(),
+                dep: "nix".into(),
+            }]
+        );
     }
 
     #[test]

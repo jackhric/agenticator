@@ -1,0 +1,37 @@
+---
+source: crates/agt-protocol/src/rpc.rs
+expression: notification
+---
+{
+  "jsonrpc": "2.0",
+  "method": "event",
+  "params": {
+    "event": {
+      "card": {
+        "attempts": [
+          {
+            "branch": "agt/add-contributing-md",
+            "id": "a1",
+            "provider": "claude",
+            "session": "s1",
+            "state": "validating",
+            "task": "t1",
+            "worktree": "/work/p1/.agt/worktrees/a1"
+          }
+        ],
+        "column": "validating",
+        "task": {
+          "archived": false,
+          "base": "main",
+          "id": "t1",
+          "project": "p1",
+          "prompt": "Write a short contributing guide.",
+          "title": "Add CONTRIBUTING.md"
+        }
+      },
+      "project": "p1",
+      "type": "card_changed"
+    },
+    "seq": 42
+  }
+}

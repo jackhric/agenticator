@@ -26,14 +26,14 @@ The ports for these already exist in M0, with only the fake implementations.
 
 ## Steps
 
-Each step ends with something you can run.
+Each step ends with something you can run. A ✅ marks a step that is merged.
 
-1. **Repository skeleton.** Cargo and pnpm workspaces, `vite.config.ts`, the lint block, `rust-toolchain.toml`, and CI running T0 and T1 on an empty crate set. It also includes the guardrails from [conventions.md](conventions.md):
+1. ✅ **Repository skeleton.** Cargo and pnpm workspaces, `vite.config.ts`, the lint block, `rust-toolchain.toml`, and CI running T0 and T1 on an empty crate set. It also includes the guardrails from [conventions.md](conventions.md):
    - `CLAUDE.md`, `docs/glossary.md` and `docs/adr/`;
    - `clippy.toml` bans, `deny.toml` dependency rules, and `xtask arch-check`;
    - `packages/ui` with the token reset and Storybook;
    - Oxlint app overrides, and the edit-time lint hook. *Done when:* a CI run on the empty skeleton is green in under 2 minutes.
-2. **`agt-domain` and `agt-protocol`.** IDs, `Task`, `Attempt`, `TaskFacts`, `column()` with a table test, the RPC method and event map, and the ts-rs export into `packages/protocol`. *Done when:* `vp run gen` produces typed TS, and the drift check runs in CI.
+2. ✅ **`agt-domain` and `agt-protocol`.** IDs, `Task`, `Attempt`, `TaskFacts`, `column()` with a table test, the RPC method and event map, and the ts-rs export into `packages/protocol`. *Done when:* `vp run gen` produces typed TS, and the drift check runs in CI.
 3. **`agt-store`.** Migrations, repositories, `change_log` triggers, and the broadcaster. *Done when:* the T2 test "insert task, then a subscriber gets the event" passes.
 4. **`agt-vcs-git`.** Worktree add, remove and preserve; diff; commit; merge. *Done when:* the T2 tests against temporary repositories pass.
 5. **`agt-provider-claude` plus `FakeProvider`.**
