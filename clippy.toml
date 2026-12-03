@@ -1,0 +1,14 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-print-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true
+
+disallowed-methods = [
+  { path = "std::process::Command::new", reason = "use agt_core::ProcessSpawner (agt-host)", allow-invalid = true },
+  { path = "tokio::process::Command::new", reason = "use agt_core::ProcessSpawner (agt-host)", allow-invalid = true },
+  { path = "std::time::SystemTime::now", reason = "inject agt_core::Clock", allow-invalid = true },
+  { path = "uuid::Uuid::new_v4", reason = "use agt_core::IdGen", allow-invalid = true },
+  { path = "std::env::var", reason = "read config once in agt-daemon wiring", allow-invalid = true },
+]

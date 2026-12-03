@@ -1,0 +1,36 @@
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+
+[licenses]
+version = 2
+private = { ignore = true }
+allow = [
+  "Apache-2.0",
+  "BSD-3-Clause",
+  "ISC",
+  "MIT",
+  "Unicode-3.0",
+  "Zlib",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+  { name = "rusqlite", wrappers = ["agt-store"] },
+  { name = "reqwest", wrappers = ["agt-forge-github", "agt-forge-forgejo", "agt-forge-gitlab", "agt-push-relay"] },
+  { name = "iroh", wrappers = ["agt-transport"] },
+  { name = "portable-pty", wrappers = ["agt-host"] },
+  # Third-party parents are the crates.io crates that pull windows-sys on Windows targets.
+  { name = "windows-sys", wrappers = ["agt-host", "anstyle-query", "anstyle-wincon", "errno", "rustix", "tempfile", "winapi-util"] },
+  { name = "nix", wrappers = ["agt-host"] },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
