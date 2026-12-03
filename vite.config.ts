@@ -112,6 +112,7 @@ export default defineConfig({
       'rust:deny': rust('cargo deny check'),
       'rust:arch': rust('cargo xtask arch-check'),
       gen: rust('cargo xtask gen'),
+      dev: { command: 'vp run --filter @agt/desktop dev', cache: false },
     },
   },
 });

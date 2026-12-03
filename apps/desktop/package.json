@@ -1,0 +1,29 @@
+{
+  "name": "@agt/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agenticator desktop app",
+  "author": "Agenticator",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "devDependencies": {
+    "@agt/ui": "workspace:*",
+    "@electron/fuses": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "electron": "catalog:",
+    "electron-builder": "catalog:",
+    "playwright": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "tsrs": "catalog:",
+    "typescript": "catalog:",
+    "vite-plugin-electron": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  }
+}
