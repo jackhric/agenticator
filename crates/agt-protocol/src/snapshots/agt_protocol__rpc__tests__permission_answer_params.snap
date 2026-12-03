@@ -1,0 +1,11 @@
+---
+source: crates/agt-protocol/src/rpc.rs
+expression: params
+---
+{
+  "request": "r1",
+  "decision": {
+    "behavior": "deny",
+    "message": "not outside the worktree"
+  }
+}

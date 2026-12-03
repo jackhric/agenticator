@@ -1,0 +1,15 @@
+---
+source: crates/agt-protocol/src/rpc.rs
+expression: response
+---
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "error": {
+    "code": -32002,
+    "message": "an attempt that is Merged cannot Approve",
+    "data": {
+      "kind": "conflict"
+    }
+  }
+}

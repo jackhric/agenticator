@@ -1,0 +1,15 @@
+---
+source: crates/agt-protocol/src/rpc.rs
+expression: request
+---
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "task.create",
+  "params": {
+    "base": null,
+    "project": "p1",
+    "prompt": "Write it.",
+    "title": "Add CONTRIBUTING.md"
+  }
+}

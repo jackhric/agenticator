@@ -1,0 +1,17 @@
+---
+source: crates/agt-protocol/src/rpc.rs
+expression: response
+---
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "result": {
+    "branch": "agt/add-contributing-md",
+    "id": "a1",
+    "provider": "claude",
+    "session": "s1",
+    "state": "merged",
+    "task": "t1",
+    "worktree": "/work/p1/.agt/worktrees/a1"
+  }
+}

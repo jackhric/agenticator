@@ -17,6 +17,7 @@ One line per term. Every Rust type, wire type and UI label uses these words; don
 | **Attempt** | One agent run of a task, in its own worktree and branch. A task can have several. |
 | **TaskFacts** | The stored facts about a task from which its board column is derived. |
 | **Board** | A project's columns of tasks. Derived from stored facts, never stored itself. |
+| **Card** | A task as the board shows it: the task, its derived column and its attempts. |
 | **Column** | Backlog, Building, Validating, In Review, Ready or Archived. It says whose turn it is. |
 | **Validation** | The project's check commands, run locally in the attempt's worktree before a change request is opened. |
 | **Provider** | An agent implementation behind the `AgentProvider` port (Claude Code first; a fake for tests). |

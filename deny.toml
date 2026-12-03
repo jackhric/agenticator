@@ -29,19 +29,6 @@ deny = [
   { name = "portable-pty", wrappers = [
     "agt-host",
   ] },
-  # Third-party parents are the crates.io crates that pull windows-sys on Windows targets.
-  { name = "windows-sys", wrappers = [
-    "agt-host",
-    "anstyle-query",
-    "anstyle-wincon",
-    "errno",
-    "rustix",
-    "tempfile",
-    "winapi-util",
-  ] },
-  { name = "nix", wrappers = [
-    "agt-host",
-  ] },
 ]
 
 [sources]

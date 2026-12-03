@@ -9,10 +9,12 @@ repository.workspace = true
 [dependencies]
 agt-domain.workspace = true
 serde.workspace = true
-ts-rs = { workspace = true, features = ["no-serde-warnings"] }
+serde_json.workspace = true
+thiserror.workspace = true
+ts-rs = { workspace = true, features = ["no-serde-warnings", "serde-json-impl"] }
 
 [dev-dependencies]
-serde_json.workspace = true
+insta.workspace = true
 
 [lints]
 workspace = true

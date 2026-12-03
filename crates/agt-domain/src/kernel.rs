@@ -1,3 +1,6 @@
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
 pub use crate::newtype;
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -5,6 +8,52 @@ pub use crate::newtype;
 pub struct ParseError {
     pub type_name: &'static str,
     pub reason: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+pub enum ErrorKind {
+    Invalid,
+    NotFound,
+    Conflict,
+    Auth,
+    Unsupported,
+    Transient,
+    Internal,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, TS)]
+#[serde(transparent)]
+#[ts(type = "number")]
+pub struct Timestamp(i64);
+
+impl Timestamp {
+    #[must_use]
+    pub const fn from_unix_millis(millis: i64) -> Self {
+        Self(millis)
+    }
+
+    #[must_use]
+    pub const fn unix_millis(self) -> i64 {
+        self.0
+    }
+}
+
+pub const MAX_ID_LEN: usize = 64;
+
+pub fn validate_id(s: &str) -> Result<(), String> {
+    if s.is_empty() || s.len() > MAX_ID_LEN {
+        return Err(format!("must be 1 to {MAX_ID_LEN} characters"));
+    }
+    if s.chars()
+        .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+    {
+        Ok(())
+    } else {
+        Err(format!(
+            "{s:?} has characters other than A-Z, a-z, 0-9, '-' and '_'"
+        ))
+    }
 }
 
 #[macro_export]
@@ -76,10 +125,6 @@ macro_rules! newtype {
 }
 
 #[cfg(test)]
-#[expect(
-    clippy::disallowed_types,
-    reason = "ts-rs derive output names PathBuf in output_path()"
-)]
 mod tests {
     use std::str::FromStr;
 

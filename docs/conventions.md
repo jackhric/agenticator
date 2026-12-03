@@ -49,12 +49,13 @@ disallowed-methods = [
   { path = "std::env::var", reason = "read config once in agt-daemon wiring" },
 ]
 disallowed-types = [
-  { path = "std::path::PathBuf", reason = "in domain/protocol use HostPath / RepoRelPath" },
   { path = "anyhow::Error", reason = "libraries use per-context thiserror enums" },
 ]
 ```
 
-  The `PathBuf` and `anyhow` bans are scoped to the domain, core and protocol crates via a crate-level `clippy.toml`. The adapters keep the default configuration.
+  The `anyhow` ban is scoped to the domain, core and protocol crates via a crate-level `clippy.toml`. The adapters keep the default configuration.
+
+  The `PathBuf` ban is not enabled. The ts-rs derive names `PathBuf` in the code it generates, so the lint fired on every exported type, and a module-wide `expect` would have hidden real uses too. Review covers it: domain and protocol types hold `HostPath` or `RepoRelPath`.
 
 ### Enforced by dependency rules
 
@@ -68,10 +69,10 @@ deny = [
   { name = "reqwest",      wrappers = ["agt-forge-github", "agt-forge-forgejo", "agt-forge-gitlab", "agt-push-relay"] },
   { name = "iroh",         wrappers = ["agt-transport"] },
   { name = "portable-pty", wrappers = ["agt-host"] },
-  { name = "windows-sys",  wrappers = ["agt-host"] },
-  { name = "nix",          wrappers = ["agt-host"] },
 ]
 ```
+
+`windows-sys` and `nix` are not in that list. Third-party crates depend on them too, and `wrappers` would need every such parent named. `xtask arch-check` enforces the same rule for our own crates instead: only `agt-host` may depend on them directly.
 
 ### The layering test
 
