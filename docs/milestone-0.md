@@ -47,7 +47,7 @@ Each step ends with something you can run. A ✅ marks a step that is merged.
    - Preload exposes the `api`.
    - The renderer uses shadcn and has: the File menu, project tabs, the board, the transcript, the diff (CodeMirror merge view), and permission cards.
    - *Done when:* a Playwright `_electron` smoke test passes with the fake provider.
-8. **The real run.** Open this repository in Agenticator itself, create the task "add a CONTRIBUTING.md", watch Claude build it, validation run, the card reach In Review, and approve it into Ready.
+8. ✅ **The real run.** Open this repository in Agenticator itself, create the task "add a CONTRIBUTING.md", watch Claude build it, validation run, the card reach In Review, and approve it into Ready.
 
 ## Trying it from the CLI
 
@@ -80,10 +80,17 @@ pnpm exec vp run dev      # Electron with hot reload
 
 ## Exit criteria
 
-- PR CI takes 5 minutes or less with a warm cache.
+All four were met on 2026-12-07.
+
+- PR CI takes 5 minutes or less with a warm cache. It takes about 2 minutes.
 - The PR tier is T0 to T2 plus the fake-provider Electron smoke test.
 - Step 8 works twice in a row: two tasks running in parallel on the same project.
 - Killing and restarting the daemon while an attempt runs marks it Interrupted. "Resume" continues the attempt using `--resume`.
+
+The real run used the app with the Claude provider on a clone of this repository, driven by a Playwright script that is not checked in. It ran four tasks to Ready: one alone, two in parallel, and one across a daemon restart. Two things it showed:
+
+- After a daemon restart the transcript starts empty, because transcripts are held in memory. The resumed session's events appear as they arrive.
+- A detached daemon inherits open file descriptors from Electron. This only matters under Playwright, whose `app.close()` waits for them.
 
 ## After M0
 
