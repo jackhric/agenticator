@@ -10,7 +10,7 @@ The rule: **every PR runs only tests that need no network, no real agent and no 
 | **T1 unit / property** | Pure domain: `column()`, state transitions, newtype parsing, nudge de-duplication, path and platform logic. proptest at 64 cases. insta snapshots for protocol JSON. | inline `#[cfg(test)]`, Vitest (node/jsdom) | every PR, affected only |
 | **T2 integration with fakes** | Use cases run end to end in-process: `agt-core` with `FakeProvider` (scripted `AgentEvent` streams), `FakeForge`, `InMemoryStore` (real SQLite `:memory:`), `FakeClock`, and **real git** in temp directories. Also includes the daemon's RPC server tested over an in-memory duplex stream. | `crates/*/tests/it/` | every PR, affected only |
 | **T3 adapter contract** | One shared test suite per port. It runs against the fake on every PR, and against the real adapter (Claude CLI, GitHub, Forgejo test instance, SSH container) at the nightly tier. | `agt-testkit::contract::{provider, forge}` | fake on PR, real nightly |
-| **T4 E2E** | Playwright `_electron`: open a folder, create a task, `FakeProvider` daemon mode, watch the card move across the board. An SSH-remote E2E against a Docker sshd. | `apps/desktop/e2e` | smoke at merge gate, full nightly |
+| **T4 E2E** | Playwright `_electron`: open a folder, create a task, `FakeProvider` daemon mode, watch the card move across the board. An SSH-remote E2E against a Docker sshd. | `apps/desktop/e2e` | smoke on PR and on `main`, full nightly |
 | **T5 heavy** | llvm-cov, proptest at 1024 cases, mutation testing (cargo-mutants, weekly), uncached full run, packaging dry-run | — | nightly or weekly |
 
 ## Rules that keep it fast

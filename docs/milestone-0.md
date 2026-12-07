@@ -42,7 +42,7 @@ Each step ends with something you can run. A ✅ marks a step that is merged.
    - The contract suite passes against the fake.
    - *Done when:* one manual run with the real `claude` passes.
 6. ✅ **`agt-daemon` and the `agt` binary.** Use cases: `project.open`, `task.create`, `task.start`, `attempt.approve`, `attempt.reject`, `permission.answer`, `board.subscribe`. The validation runner. *Done when:* `agt task create … && agt task start …` drives a fake attempt all the way to Ready from the CLI.
-7. **Electron shell.**
+7. ✅ **Electron shell.**
    - Main spawns or discovers the daemon and routes frames over a MessagePort.
    - Preload exposes the `api`.
    - The renderer uses shadcn and has: the File menu, project tabs, the board, the transcript, the diff (CodeMirror merge view), and permission cards.
@@ -65,6 +65,18 @@ agt attempt approve <attempt id>              # merge commit into the base branc
 - A project's validation command is the `validate` key of `.agt.json` at the repository root.
 - `agt permission <request id> --allow` or `--deny "<message>"` answers a request the policy did not settle.
 - Agents run on your default Claude model. There is no per-task or per-project model setting yet.
+
+## Trying it in the app
+
+```sh
+cargo build -p agt        # the app starts target/debug/agt as its daemon
+pnpm exec vp run dev      # Electron with hot reload
+```
+
+- The app and the CLI share one daemon: both use the default data directory unless `AGT_DATA_DIR` is set. The app connects to a running daemon, or starts one that keeps running after the window closes. Its output goes to `daemon.log` in the data directory.
+- `AGT_BIN` points the app at another `agt` binary. `AGT_PROVIDER=fake:<script.json>` makes the daemon it starts replay a scripted agent.
+- File → Open Folder adds a project tab. "New task" creates a task and starts its attempt. Clicking a card shows the transcript, pending permission requests and the diff, with Approve, Reject and Resume.
+- The smoke test is `pnpm exec vp run --filter @agt/desktop e2e` (under `xvfb-run` when there is no display). It needs the `agt` binary built first.
 
 ## Exit criteria
 

@@ -63,4 +63,7 @@ jobs:
       - if: steps.probe.outputs.present == 'true'
         uses: ./.github/actions/setup-ts
       - if: steps.probe.outputs.present == 'true'
-        run: xvfb-run --auto-servernum pnpm exec vp run --filter @agt/desktop e2e
+        run: |
+          cargo build -p agt --profile ci
+          export AGT_BIN="$PWD/target/ci/agt"
+          xvfb-run --auto-servernum pnpm exec vp run --filter @agt/desktop e2e
