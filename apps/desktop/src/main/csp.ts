@@ -1,4 +1,6 @@
-export function contentSecurityPolicy(devOrigin: string | undefined): string {
+export const styleNoncePlaceholder = '__CSP_NONCE__';
+
+export function contentSecurityPolicy(devOrigin: string | undefined, styleNonce?: string): string {
   const directives: Record<string, string[]> = {
     'default-src': ["'none'"],
     'script-src': ["'self'"],
@@ -11,6 +13,7 @@ export function contentSecurityPolicy(devOrigin: string | undefined): string {
     'frame-ancestors': ["'none'"],
     'object-src': ["'none'"],
   };
+  if (styleNonce !== undefined) directives['style-src'] = ["'self'", `'nonce-${styleNonce}'`];
   if (devOrigin !== undefined) {
     const socket = devOrigin.replace(/^http/, 'ws');
     directives['script-src'] = ["'self'", "'unsafe-inline'", devOrigin];

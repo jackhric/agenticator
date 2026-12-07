@@ -16,3 +16,17 @@ describe('contentSecurityPolicy', () => {
     expect(policy).not.toContain('unsafe-eval');
   });
 });
+
+describe('style nonce', () => {
+  it('allows only nonced inline styles when packaged', () => {
+    const policy = contentSecurityPolicy(undefined, 'abc123');
+    expect(policy).toContain("style-src 'self' 'nonce-abc123'");
+    expect(policy).not.toContain('unsafe-inline');
+  });
+
+  it('is left out in development, where a nonce would switch unsafe-inline off', () => {
+    const policy = contentSecurityPolicy('http://localhost:5173', 'abc123');
+    expect(policy).not.toContain('nonce-');
+    expect(policy).toContain("style-src 'self' 'unsafe-inline'");
+  });
+});

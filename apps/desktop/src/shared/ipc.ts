@@ -1,11 +1,40 @@
 export const channels = {
   openFolder: 'folder:open',
   folderOpened: 'folder:opened',
+  connectHost: 'host:connect',
+  hostPort: 'host:port',
 } as const;
 
 export interface DesktopApi {
   openFolder(): Promise<void>;
   onFolderOpened(listener: (path: string) => void): () => void;
+  /** The port arrives as a window `message` event that satisfies `isHostPortMessage`. */
+  connectHost(hostId: string): Promise<void>;
+}
+
+export const localHostId = 'local';
+
+export function parseHostId(args: readonly unknown[]): string {
+  if (args.length !== 1 || args[0] !== localHostId) throw new Error('unknown host');
+  return localHostId;
+}
+
+const hostPortType = 'agt:host-port';
+
+export interface HostPortMessage {
+  type: typeof hostPortType;
+  hostId: string;
+}
+
+export function hostPortMessage(hostId: string): HostPortMessage {
+  return { type: hostPortType, hostId };
+}
+
+export function isHostPortMessage(value: unknown, hostId: string): value is HostPortMessage {
+  if (typeof value !== 'object' || value === null) return false;
+  return (
+    'type' in value && value.type === hostPortType && 'hostId' in value && value.hostId === hostId
+  );
 }
 
 const maxPathLength = 4096;
