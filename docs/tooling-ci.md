@@ -128,6 +128,7 @@ PR (required; target ≤ 5 min wall, warm cache)
  ├─ rust-linux     fmt --check · clippy --profile ci -D warnings · nextest (affected crates) · cargo test --doc · protocol diff
  ├─ ts             vp check (lint+fmt+typecheck) · vp test (unit/jsdom + small browser-mode set), affected packages
  └─ win-thin       cargo check + nextest on agt-host, agt-transport, agt-vcs-git, agt-provider-claude (the platform-sensitive crates)
+ └─ e2e            build agt · Electron smoke test with the fake provider (Linux, xvfb)
 Main / merge gate
  └─ full Rust + TS on Linux, full Windows nextest, Electron smoke E2E (Linux, xvfb)
 Nightly

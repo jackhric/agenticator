@@ -12,6 +12,9 @@
     "./theme.css": "./src/styles/theme.css"
   },
   "dependencies": {
+    "@codemirror/merge": "catalog:",
+    "@codemirror/state": "catalog:",
+    "@codemirror/view": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "lucide-react": "catalog:",

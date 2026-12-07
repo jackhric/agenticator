@@ -1,7 +1,9 @@
+import os from 'node:os';
 import path from 'node:path';
 import { app, BrowserWindow, nativeTheme, session } from 'electron';
 import { appScheme, rendererHost } from '../shared/ipc.ts';
 import { contentSecurityPolicy } from './csp.ts';
+import { resolveDataDir, type DaemonOptions } from './daemon.ts';
 import { registerIpc } from './ipc.ts';
 import { installMenu } from './menu.ts';
 import { registerAppScheme, serveRenderer } from './protocol.ts';
@@ -10,6 +12,15 @@ const devOrigin = app.isPackaged
   ? undefined
   : process.env['VITE_DEV_SERVER_URL']?.replace(/\/$/, '');
 const appRoot = path.join(import.meta.dirname, '..');
+const daemon: DaemonOptions = {
+  binary:
+    process.env['AGT_BIN'] ??
+    (app.isPackaged
+      ? path.join(process.resourcesPath, 'agt')
+      : path.join(appRoot, '../../target/debug/agt')),
+  dataDir: resolveDataDir(process.env, os.homedir()),
+  provider: process.env['AGT_PROVIDER'],
+};
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -71,7 +82,7 @@ app
         });
       });
     }
-    registerIpc(() => mainWindow, devOrigin);
+    registerIpc(() => mainWindow, devOrigin, daemon);
     installMenu(() => mainWindow);
     mainWindow = createWindow();
   })

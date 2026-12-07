@@ -283,14 +283,14 @@ agenticator/
   - Linux: AppImage and deb, with `electron-updater`.
   - Windows: NSIS, signed with Azure Artifact Signing.
 - **Hardening.** `contextIsolation`, `sandbox`, no `nodeIntegration`, CSP, the renderer served from an `app://` protocol, and Electron fuses switched off (RunAsNode, NodeOptions, inspect).
-- **Preload** exposes one narrow typed `api`: open-folder dialogs, window and menu actions, and `connectHost(hostId) → MessagePort`.
+- **Preload** exposes one narrow typed `api`: open-folder dialogs, window and menu actions, and `connectHost(hostId) → MessagePort`. `contextBridge` cannot return a MessagePort, so the preload posts it to the page as a transferable in a window `message` event.
 - **Renderer libraries:**
 
 | Concern | Library |
 |---|---|
-| Routing | TanStack Router, memory history |
+| Routing | TanStack Router, memory history (not added yet; Milestone 0 has two views) |
 | Server state | TanStack Query. RPC notifications call `setQueryData` or invalidate queries. |
-| UI-only state | Zustand |
+| UI-only state | Zustand (not added yet; Milestone 0 uses component state) |
 | Components | shadcn/ui: Resizable, Command (Ctrl+Shift+P), Sidebar, Tabs |
 | Board drag and drop | `@dnd-kit` (stable `core`/`sortable`), behind our own `<Board>` |
 | Terminals | `@xterm/xterm` 6 + WebGL. The PTY lives in the daemon. |

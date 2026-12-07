@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import {
+  ArrowLeft,
   TriangleAlert,
   Check,
   ChevronDown,
@@ -21,6 +22,7 @@ import { cn } from '../lib/cn.ts';
 
 export const icons = {
   'alert-triangle': TriangleAlert,
+  'arrow-left': ArrowLeft,
   check: Check,
   'chevron-down': ChevronDown,
   'chevron-right': ChevronRight,

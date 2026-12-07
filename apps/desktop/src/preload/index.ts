@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
-import { channels, parseFolderPath, type DesktopApi } from '../shared/ipc.ts';
+import { channels, hostPortMessage, parseFolderPath, type DesktopApi } from '../shared/ipc.ts';
 
 const api: DesktopApi = {
   openFolder: async () => {
@@ -15,6 +15,15 @@ const api: DesktopApi = {
       ipcRenderer.removeListener(channels.folderOpened, handler);
     };
   },
+  connectHost: async (hostId) => {
+    await ipcRenderer.invoke(channels.connectHost, hostId);
+  },
 };
+
+// contextBridge cannot carry a MessagePort, so it is handed to the page as a transferable.
+ipcRenderer.on(channels.hostPort, (event, hostId: unknown) => {
+  if (typeof hostId !== 'string') return;
+  window.postMessage(hostPortMessage(hostId), window.location.origin, event.ports);
+});
 
 contextBridge.exposeInMainWorld('api', api);

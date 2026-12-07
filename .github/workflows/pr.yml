@@ -103,9 +103,27 @@ jobs:
       - name: nextest
         run: cargo nextest run --cargo-profile ci --profile ci $WIN_THIN_PACKAGES
 
+  e2e:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true' || needs.changes.outputs.ts == 'true'
+    runs-on: ${{ vars.RUNNER_LINUX || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+      - uses: ./.github/actions/setup-ts
+      - name: build agt
+        run: cargo build -p agt --profile ci
+      - name: smoke
+        run: |
+          export AGT_BIN="$PWD/target/ci/agt"
+          xvfb-run --auto-servernum pnpm exec vp run --filter @agt/desktop e2e
+
   ci-ok:
     if: always()
-    needs: [changes, rust-linux, ts, win-thin]
+    needs: [changes, rust-linux, ts, win-thin, e2e]
     runs-on: ${{ vars.RUNNER_LINUX || 'ubuntu-24.04' }}
     timeout-minutes: 5
     steps:
