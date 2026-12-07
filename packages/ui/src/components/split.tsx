@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../lib/cn.ts';
 
-const split = cva('flex min-h-none min-w-none', {
+const split = cva('flex min-h-none min-w-none flex-1', {
   variants: {
     orientation: { horizontal: 'flex-row', vertical: 'flex-col' },
   },
